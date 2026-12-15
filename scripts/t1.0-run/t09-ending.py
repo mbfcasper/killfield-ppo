@@ -1,4 +1,4 @@
-"""The end of T0.9 (the user, 2026-11-28: about 10B more, then stop; Neon's earlier cooling, plan-t09-ending.md).
+"""The end of T0.9 (decided 2026-11-28: about 10B more, then stop; Neon's earlier cooling, plan-t09-ending.md).
 
     setsid nohup python3 t09-ending.py > /root/kf/runs/t09-ending.log 2>&1 < /dev/null &
 
@@ -22,8 +22,8 @@ RUN = os.environ.get("RUN", "/root/kf/runs/T0.9")
 HF_FOLDER = os.environ.get("HF_FOLDER", "models/2026-11-28/T0.9")
 STEPS = [(34.0e9, 5.2e-5), (35.5e9, 4.2e-5), (36.8e9, 3.2e-5)]
 STOP = 38.05e9
-# A wall-clock deadline (ISO time, e.g. 2026-11-29T08:40:00Z): stop after the first save past it even below STOP. The
-# user, 2026-11-28 20:3x Los Angeles: about 5 hours of box time left, so T1.0 must end with time to upload its bundle.
+# A wall-clock deadline (ISO time, e.g. 2026-11-29T08:40:00Z): stop after the first save past it even below STOP. On
+# 2026-11-28 20:3x Los Angeles about 5 hours of box time were left, so T1.0 had to end with time to upload its bundle.
 STOP_BY = os.environ.get("STOP_BY")
 STOP_BY = datetime.fromisoformat(STOP_BY.replace("Z", "+00:00")).timestamp() if STOP_BY else None
 RUNS = os.path.dirname(RUN)

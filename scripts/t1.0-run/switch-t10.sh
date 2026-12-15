@@ -1,5 +1,5 @@
 #!/bin/bash
-# T0.9 -> T1.0 on the vast 8 x RTX 5080 box (the user, 2026-11-28 16:0x Los Angeles: drop the two topology input groups,
+# T0.9 -> T1.0 on the vast 8 x RTX 5080 box (decided 2026-11-28 16:0x Los Angeles: drop the two topology input groups,
 # keep training as T1.0, the ending of plan-t09-ending.md moves to T1.0).
 #   setsid -f bash switch-t10.sh > /root/kf/runs/switch-t10.log 2>&1 < /dev/null
 # 1. stop T0.9's ending script; 2. wait for T0.9's next save, then stop its watchdog and trainer (stop-after-save.sh);

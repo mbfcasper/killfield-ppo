@@ -1,8 +1,13 @@
 # The T1.0 run's scripts
 
-These are the scripts that started and ran T1.0 on a rented machine with 8 x RTX 5080, as they ran, with two kinds of
-change only: the paths to these scripts point at this folder, and the Hugging Face upload target is empty
-(`HF_REPO` in `T0.6.env`; set it to your own dataset to upload milestones). They expect the repository at
+These are the scripts that started and ran T1.0 on a rented machine with 8 x RTX 5080, as they ran, with three kinds
+of change only:
+
+- the paths to these scripts point at this folder;
+- the Hugging Face upload target is empty (`HF_REPO` in `T0.6.env`; set it to your own dataset to upload milestones);
+- comments that recorded who decided what are now neutral notes with dates.
+
+They expect the repository at
 `/root/kf/game-t06` and runs, models and data under `/root/kf` (variable `K`), and they are written for that machine:
 several workarounds in `start-t06.sh` (probing each card's capacity, helper ranks, skip lists) exist because earlier
 runs shared GPUs through a provider's proxy. See `docs/TRAINING.md` for what the run did.

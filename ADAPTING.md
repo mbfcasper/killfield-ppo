@@ -21,7 +21,8 @@ curl -L -o kf_engine.wasm https://raw.githubusercontent.com/Cichlider/killfield/
 - Node 22 or newer runs the `.mjs` tools. [checked]
 - `kf_engine.wasm` is the game engine. `src/tsim.py` is a port of its commit `0ccc4ab`, and the file there is
   byte-identical to the one on the Killfield repository's `main` as of 2026-12-14. [checked]
-- The checkpoints and bot builds are release assets, one release per version (`models/README.md` lists them).
+- The checkpoints and bot builds are release assets, one release per version, and the opponents, trap bank and maze
+  dump of the T0.x runs are in the release `league-inputs` (`models/README.md` lists them all).
 
 ## 1. Run a version as a bot
 
@@ -171,6 +172,11 @@ environments, on the CPU) runs [checked] and is the quickest test that the train
   see 3.3). To use a checkpoint's EMA, cut it out as `start-t06.sh` does:
   `s = torch.load(path, ...); torch.save(dict(config=s["config"], contract_version=s["contract_version"],
   policy=s["ema"]), "T0.6-ema.pt")`. [record]
+- **T1.0's own league.** The `league-inputs` release has T1.0's four frozen opponents (contract 3), its trap bank
+  and its maze dump. To train as T1.0 did, set `KF_OBS_VERSION=3` (the contract-2 learner reads the first columns of
+  each contract-3 observation) and pass `--rival R2.1-v3.pt --rival T0.2-v3.pt --rival T0.5-parent-ema-v3.pt
+  --rival T0.8-ema-v3.pt --trap-bank T0.6-traps.pt --trap-source mixed --trap-share .05 --mazes mazes50k.jsonl`
+  (the trap options in full are in `scripts/t1.0-run/start-t06.sh`). [record]
 - **Pruning.** `--keep-policies N` keeps the newest N policy files in a single-process run; under `torchrun` prune
   the run folder yourself.
 - **Trap starts.** `--trap-bank` (a file from `src/ttrapbank.py`) and `--trap-source file|online|mixed`

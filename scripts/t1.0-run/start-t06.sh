@@ -97,7 +97,7 @@ inputs=("$INIT" "$MAZES" "${rivals[@]}")
 if [[ $TRAP_SOURCE != online ]]; then
     inputs+=("$TRAP_BANK")
     trap_args+=(--trap-bank "$TRAP_BANK")
-    # The user, 2026-11-27: seed the online bank with the harvested states (mixed mode).
+    # From 2026-11-27: seed the online bank with the harvested states (mixed mode).
     [[ ${TRAP_PRELOAD:-1} == 1 ]] && trap_args+=(--trap-preload)
 fi
 for path in "${inputs[@]}"; do
@@ -278,7 +278,7 @@ while true; do
     use=$(IFS=,; echo "${cards[*]}")
     # Each push adds weight / n of a rank's delta, so the step per decision falls as 1 / n. With T06_LR_PER_RANK set,
     # the base learning rate is that value times the number of regular ranks of this start, which keeps the step per
-    # decision the same on 2, 3 or 4 cards (the user, 2026-11-28: T0.9 on three cards; 1.5e-5 x 2 = 3.0e-5 is T0.6's
+    # decision the same on 2, 3 or 4 cards (2026-11-28: T0.9 on three cards; 1.5e-5 x 2 = 3.0e-5 is T0.6's
     # step per decision). The last --lr on the command line wins.
     if [[ -n ${T06_LR_PER_RANK:-} ]]; then
         rank_lr=$(awk -v a="$T06_LR_PER_RANK" -v n="${#cards[@]}" 'BEGIN { printf "%.4g", a * n }')
@@ -310,7 +310,7 @@ while true; do
             done
             # After a (re)start, bring back the cards that had a helper before (and those listed in "$out/helper-gpus")
             # as soon as the new master has published a save: one healthy probe is enough for them, instead of two
-            # probes ten minutes apart (the user, 2026-11-28: GPU 3 should come back by itself after a proxy exit).
+            # probes ten minutes apart (2026-11-28: GPU 3 should come back by itself after a proxy exit).
             if (( join_pending )); then
                 latest=$(stat -c %i:%Y "$out/last.pt" 2>/dev/null || true)
                 if [[ -n $latest && $latest != "$generation" ]]; then
@@ -349,7 +349,7 @@ while true; do
     latest=$(stat -c %i:%Y "$out/last.pt" 2>/dev/null || true)
     if [[ "$generation" == "$latest" ]]; then failures=$((failures + 1)); else failures=1; fi
     echo "$(date -u) exit $rc, failures since save $failures"
-    # Unlimited restarts (the user, 2026-11-27: "看门狗无限次重启"); compile stays on for every one. KF_MAX_FAILS > 0
+    # Unlimited restarts (from 2026-11-27); compile stays on for every one. KF_MAX_FAILS > 0
     # still caps them (the smoke uses 1). After three failures without a new save, wait 5 minutes between tries.
     if (( ${KF_MAX_FAILS:-0} > 0 && failures >= KF_MAX_FAILS )); then exit "$rc"; fi
     if (( failures >= 3 )); then sleep 300; else sleep 30; fi

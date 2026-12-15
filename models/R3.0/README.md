@@ -14,6 +14,7 @@ Files are assets of the GitHub release `R3.0`:
 | File | What it is | Size |
 |---|---|---|
 | `killfield-R3.0-1.066B.pt` | checkpoint: raw policy, EMA, config, decision counter (training file `policy-1065.754502m.pt`) | 196 MB |
+| 4 intermediate saves | `killfield-R3.0-milestone-0.267B.pt`, `killfield-R3.0-milestone-0.620B.pt`, `killfield-R3.0-milestone-0.885B.pt`, `killfield-R3.0-milestone-1.066B.pt`: weights and EMA saved during the run (training files `milestone-267.074576m.pt` and so on) | 0.2-0.9 GB each |
 | `R3.0-log.jsonl` | one row per PPO update of the run | 1.0 MB |
 
 Loading: migrate it with `python3 src/widen.py IN.pt OUT.pt --migrate-only`, then call `tppo2.model_from(state, "cpu", prefer_ema=True)` (`ADAPTING.md`, section 1). The SHA-256 of every file is in the release's `SHA256SUMS`.

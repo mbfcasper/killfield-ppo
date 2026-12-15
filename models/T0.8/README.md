@@ -14,6 +14,7 @@ Files are assets of the GitHub release `T0.8`:
 | File | What it is | Size |
 |---|---|---|
 | `killfield-T0.8-22.751B.pt` | checkpoint: raw policy, EMA, config, decision counter (training file `policy-22750.871779m.pt`) | 922 MB |
+| 4 intermediate saves | `killfield-T0.8-milestone-20.810B.pt`, `killfield-T0.8-milestone-22.202B.pt`, `killfield-T0.8-milestone-22.409B.pt`, `killfield-T0.8-milestone-22.607B.pt`: weights and EMA saved during the run (training files `milestone-20809.621494m.pt` and so on) | 0.2-0.9 GB each |
 | `T0.8-log.jsonl` | one row per PPO update of the run | 5.4 MB |
 | `kfbot-T0.8-22.75B-int8-r1.zip` | browser bot: round 1: plain int8 export, contract-3 WASM (`bot.mjs`, `kfbot.wasm`, `kfnet.bin`, `kfnet.json`) | see release |
 | `kfbot-T0.8-22.75B-int8-r2.zip` | browser bot: round 2: int8 with the precision profile (pair.2.a in float32) (`bot.mjs`, `kfbot.wasm`, `kfnet.bin`, `kfnet.json`) | see release |

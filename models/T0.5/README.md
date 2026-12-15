@@ -14,6 +14,7 @@ Files are assets of the GitHub release `T0.5`:
 | File | What it is | Size |
 |---|---|---|
 | `killfield-T0.5-15.025B.pt` | checkpoint: raw policy, EMA, config, decision counter (training file `policy-15024.819892m.pt`) | 922 MB |
+| 4 intermediate saves | `killfield-T0.5-milestone-9.634B.pt`, `killfield-T0.5-milestone-14.619B.pt`, `killfield-T0.5-milestone-14.800B.pt`, `killfield-T0.5-milestone-15.025B.pt`: weights and EMA saved during the run (training files `milestone-9634.327752m.pt` and so on) | 0.2-0.9 GB each |
 | `T0.5-log.jsonl` | one row per PPO update of the run | 14.3 MB |
 | `kfbot-T0.5-15.0B-int8.zip` | browser bot: int8 export of the EMA, contract-2 WASM, search step 1 (`bot.mjs`, `kfbot.wasm`, `kfnet.bin`, `kfnet.json`) | see release |
 

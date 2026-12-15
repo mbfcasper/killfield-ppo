@@ -14,6 +14,7 @@ Files are assets of the GitHub release `T0.0`:
 | File | What it is | Size |
 |---|---|---|
 | `killfield-T0.0-1.243B.pt` | checkpoint: raw policy, EMA, config, decision counter (training file `policy-1242.760765m.pt`) | 921 MB |
+| 1 intermediate saves | `killfield-T0.0-milestone-1.243B.pt`: weights and EMA saved during the run (training files `milestone-1242.760765m.pt` and so on) | 0.2-0.9 GB each |
 | `T0.0-log.jsonl` | one row per PPO update of the run | 0.1 MB |
 
 Loading: load the file as it is, then call `tppo2.model_from(state, "cpu", prefer_ema=True)` (`ADAPTING.md`, section 1). The SHA-256 of every file is in the release's `SHA256SUMS`.

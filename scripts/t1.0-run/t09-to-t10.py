@@ -1,4 +1,4 @@
-"""T0.9 -> T1.0 (the user, 2026-11-28 16:0x Los Angeles): drop the v3 topology inputs and keep training.
+"""T0.9 -> T1.0 (decided 2026-11-28 16:0x Los Angeles): drop the v3 topology inputs and keep training.
 
     python3 t09-to-t10.py /root/kf/runs/T0.9 /root/kf/runs/T1.0 --hf-prefix models/2026-11-29/T1.0 [--check]
 
