@@ -28,8 +28,10 @@ license and for where T1.0's lineage starts.
 
 ## Downloads
 
-T1.0's files are assets of the [`T1.0` release](../../releases/tag/T1.0) (each is larger than git can hold); every
-other version has a release of its own name (`models/README.md`):
+T1.0's files are assets of the [`T1.0` release](../../releases/tag/T1.0) (each is larger than git can hold). Every
+other version has a release of its own name (`models/README.md`). Each release also holds the intermediate saves of
+its run, and the release [`league-inputs`](../../releases/tag/league-inputs) has the frozen opponents, the trap bank
+and the maze dump of the T0.x runs. T1.0's own files:
 
 | File | What it is | Size | SHA-256 |
 |---|---|---|---|
@@ -38,6 +40,7 @@ other version has a release of its own name (`models/README.md`):
 | `kfbot-T1.0-34.7B-int8bf16.zip` | the same EMA with 94.7M of its 114.9M matrix weights in int8 and the five most sensitive matrices in bfloat16 (`kfnet.bin` 136 MB); faster on a slow CPU | 109 MB | `2de1971f177cb377d146164469d21792d607dc7708c487b8b4beab5beb6f08a6` |
 | `kfbot-T1.0-33.6B-bf16.zip` | an earlier bf16 bot, of the 33.64B milestone (that checkpoint was not kept) | 187 MB | see `SHA256SUMS` |
 | `T1.0-log.jsonl` | the training log (the same file as `logs/T1.0-log.jsonl`) | 6.8 MB | see `SHA256SUMS` |
+| `killfield-T1.0-milestone-*.pt`, `killfield-T1.0-policy-29.620B.pt` | six intermediate saves of the run, 29.62B to 34.42B | 922 MB each | see `SHA256SUMS` |
 
 `SHA256SUMS` in the release lists the same hashes.
 
