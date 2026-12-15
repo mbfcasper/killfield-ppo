@@ -1,4 +1,4 @@
-# Killfield T1.0
+# Killfield T1.0 and its line of PPO networks
 
 T1.0 is a neural-network bot for [Killfield](https://github.com/Cichlider/killfield), a 1v1 browser tank duel: two
 tanks in a maze of at most 12 x 10 cells, bullets that ricochet off the walls and kill either tank, one decision per
@@ -6,7 +6,8 @@ frame at 25 frames per second, 18 buttons (move or turn, with or without fire). 
 about 115 million parameters, trained with PPO entirely on the GPU, against itself and a league of earlier networks,
 for 34.67 billion decisions.
 
-This repository holds the T1.0 weights (as release assets) and the full source used to train, export and run it:
+This repository holds T1.0 and every earlier version of its line (R0.0 to T0.9) as release assets, with their
+training logs and browser-bot builds, and the full source used to train, export and run them:
 
 - a batched simulation of the Killfield engine in PyTorch with CUDA kernels (`src/tsim.py`, `src/tkern.py`),
 - the observation features, including exact bullet forecasts and dodge and shot tables (`src/tfeat2.py`, `src/tobs.py`),
@@ -14,20 +15,29 @@ This repository holds the T1.0 weights (as release assets) and the full source u
 - the PPO trainer with a snapshot league, asynchronous multi-GPU ranks and trap-state starts (`src/tppo2.py`),
 - the export to bf16 or int8 and the C / WebAssembly bot that runs the network in a browser (`src/kfexport.py`,
   `src/kfbot.c`, `src/kfbot.mjs`),
-- the launch scripts exactly as they ran T1.0 (`scripts/t1.0-run/`) and the training log (`logs/T1.0-log.jsonl`).
+- the launch scripts exactly as they ran T1.0 (`scripts/t1.0-run/`) and the training log (`logs/T1.0-log.jsonl`),
+- a Node script that plays exported bots against each other on the engine (`scripts/play_wasm.mjs`) and the parity
+  tests (`tests/`).
+
+**`models/README.md`** lists every version with its parent, training, machine and results. **`ADAPTING.md`** is
+the guide for taking the code and the checkpoints further: running each version as a bot, training on, changing the
+game, adding opponents, exporting smaller models, and the known pitfalls.
 
 Released under the GNU General Public License, version 2 (`LICENSE`). See `THIRD_PARTY.md` for the engine's MIT
 license and for where T1.0's lineage starts.
 
 ## Downloads
 
-The files are assets of the [`t1.0` release](../../releases/tag/t1.0) (each is larger than git can hold):
+T1.0's files are assets of the [`T1.0` release](../../releases/tag/T1.0) (each is larger than git can hold); every
+other version has a release of its own name (`models/README.md`):
 
 | File | What it is | Size | SHA-256 |
 |---|---|---|---|
 | `killfield-T1.0-34.67B.pt` | the PyTorch checkpoint: raw policy and EMA weights, network config, decision counter (the training run's `milestone-34674.544304m.pt`) | 922 MB | `0baa0078f8cbae676e11a2caf4f864f874a33c951786acbd6826dea357f95f77` |
 | `kfbot-T1.0-34.7B-bf16.zip` | the browser bot: `kfnet.bin` (the EMA, large matrices in bfloat16, 231 MB), `kfbot.wasm`, `kfnet.json`, `bot.mjs`, the parity reference | 187 MB | `f510885fa587d3d8073522dbe46423da1cf92f1aa06e95d94d012546fb8c5e17` |
 | `kfbot-T1.0-34.7B-int8bf16.zip` | the same EMA with 94.7M of its 114.9M matrix weights in int8 and the five most sensitive matrices in bfloat16 (`kfnet.bin` 136 MB); faster on a slow CPU | 109 MB | `2de1971f177cb377d146164469d21792d607dc7708c487b8b4beab5beb6f08a6` |
+| `kfbot-T1.0-33.6B-bf16.zip` | an earlier bf16 bot, of the 33.64B milestone (that checkpoint was not kept) | 187 MB | see `SHA256SUMS` |
+| `T1.0-log.jsonl` | the training log (the same file as `logs/T1.0-log.jsonl`) | 6.8 MB | see `SHA256SUMS` |
 
 `SHA256SUMS` in the release lists the same hashes.
 
@@ -46,7 +56,8 @@ print(state["decisions"], sum(p.numel() for p in net.parameters()))
 ```
 
 The network reads the observations built by `src/tfeat2.py` from a `src/tsim.py` simulation (the contract is in
-`src/tobs.py`) and returns logits over the 18 buttons, a value and the outcome heads. `weights_only=False` unpickles
+`src/tobs.py`) and returns logits over the 18 buttons, a value and the outcome heads. The R versions read an older
+contract and need one conversion first; `ADAPTING.md` (section 1) covers every version. `weights_only=False` unpickles
 the file: load only a copy whose SHA-256 matches the table above.
 
 To play T1.0 against another checkpoint in the training simulation (both seats on the same mazes):
@@ -123,9 +134,13 @@ above, T1.0 wins more than it loses against both of them.
 ## Layout
 
 ```
-README.md  LICENSE  THIRD_PARTY.md
+README.md  ADAPTING.md  LICENSE  THIRD_PARTY.md
+models/              one card per version (models/<version>/README.md) and the index (models/README.md)
 src/                 all source in one flat folder (imports are flat): see src/README.md
+scripts/play_wasm.mjs  two exported bots against each other on the engine, in Node
+scripts/export/      mix_from_bf16.py: the int8 + bf16 export of the T1.0 release
 scripts/t1.0-run/    the launch scripts of the T1.0 run, as they ran (see its README.md)
+tests/               parity.py (simulation against the engine), test_net.py (WebAssembly bot against PyTorch)
 docs/TRAINING.md     the lineage from R2.0 to T1.0 and the recipe of every run
 logs/T1.0-log.jsonl  one row per PPO update of the T1.0 run (29.50B to 35.07B decisions)
 ```

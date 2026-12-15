@@ -58,7 +58,21 @@ Other people's bots and networks are not part of this repository or its release,
   get them from there.
 - **The engine WebAssembly file** (`kf_engine.wasm`); build or copy it from the Killfield repository.
 
-## Where T1.0's weights come from
+## Where the weights come from
+
+No published checkpoint contains weights copied from another player's bot. Two of the earliest versions learned
+from other bots' behaviour:
+
+- **R1.0** was trained by imitation of recorded button presses: of our own three GPU search bots (Fable, Astra and
+  Gemini, in `src/`) and of Neon 3, Neon 3 aggressive and Hybrid.
+- **R2.0** is described below.
+
+Both files name their teachers in their metadata (keys `lineage` and `teacher_weights`).
+
+The published R1.1 and R2.1 to R2.5 played Neon 3 (and from R2.1 on Neon 3 aggressive) as fixed opponents during
+training, driven by `src/tcpurival.py` from a page that is not included.
+
+### T1.0's line
 
 T1.0 has no weights copied from another bot: its architecture (about 115 million parameters) has no counterpart among
 them. Its lineage does start from other bots' behaviour, which you should know if you build on it:
