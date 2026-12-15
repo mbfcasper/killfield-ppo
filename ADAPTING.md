@@ -94,8 +94,8 @@ node scripts/play_wasm.mjs --engine kf_engine.wasm --left kfbot-T1.0-34.7B-int8b
 - T1.0 bf16 against T1.0 int8 + bf16;
 - T1.0 int8 + bf16 against the T0.5 build, whose older `bot.mjs` works with the script.
 
-Every bot ran with 0 observer desyncs: its own copy of the game always matched the engine. Mean time per decision on
-that CPU: 34 ms (bf16), 22-24 ms (int8 + bf16), 22-23 ms (T0.5 int8).
+In the 8-round run that counted them, both bots had 0 observer desyncs: their own copy of the game always matched
+the engine. Mean time per decision on that CPU: 34 ms (bf16), 22-24 ms (int8 + bf16), 22-23 ms (T0.5 int8).
 
 The bot module's own interface, for use in other code (`src/kfbot.mjs`):
 
@@ -128,7 +128,8 @@ python3 tests/test_net.py out/kfbot.wasm out/  # PyTorch against WebAssembly on 
   [checked] on the re-export above with the released `kfbot.wasm`: argmax 128/128, mean KL 1.4e-5 on 32 fresh
   reference frames.
 - `build_kfbot.sh` was [not verified] here: the test machine had no wasi-sdk. The release WASM files were built
-  with it on Linux. `KF_WASM_CONTRACT=3` builds for contract-3 networks (the T0.8 and T0.9 bots).
+  with it, some on Linux and some on Windows. `KF_WASM_CONTRACT=3` builds for contract-3 networks (the T0.8 and
+  T0.9 bots).
 - Contract-3 networks need a contract-3 `kfbot.wasm`. T1.0 and T0.5 / T0.6 use contract 2.
 
 `src/build_kfbot_page.mjs` adds bots to a packaged single-file Killfield page that you supply; no page is included.
@@ -151,13 +152,14 @@ torchrun --nproc_per_node=NGPU src/tppo2.py --out runs/T1.0-next --init-from kil
     --device cuda --mazes mazes50k.jsonl --net root --seed 7 --compile \
     --envs 4096 --sim-batch 4096 --forward-batch 4096 --rollout 192 --epochs 1 --minibatch 32768 \
     --stats-rows 65536 --gamma .999 --lam .985 --init-warmup 15 --warmup-ramp 25 \
-    --steps 40e9 --lr 2e-5 --lr-steps 40e9 --lr-floor .15 --target-kl .010 --grad-clip 1.0 --value-coef .25 \
+    --steps 40e9 --lr 5.2e-5 --lr-steps 50e9 --lr-floor .15 --target-kl .010 --grad-clip 1.0 --value-coef .25 \
     --entropy .0028 --entropy-min .43 --entropy-floor .45 --double-ko -.35 --late-win .85 --undecided -.55 \
     --outcome-head public --league .50 --pool 5 --snapshot-every 96 --pfsp-floor .08 --milestone-every 2e8 \
     --save-every 15 --rival T0.6-ema.pt
 ```
 
-This exact command is [not verified]: no GPU was available. `python3 src/tppo2.py --smoke` (a tiny network, 32
+With `--lr 5.2e-5 --lr-steps 50e9` the rate starts at 5.2e-5 x (1 - 34.67/50) = 1.6e-5, T1.0's own rate at its last
+save. This exact command is [not verified]: no GPU was available. `python3 src/tppo2.py --smoke` (a tiny network, 32
 environments, on the CPU) runs [checked] and is the quickest test that the trainer works on a machine.
 
 - **Set the learning rate on purpose.** The rate applied is `lr * max(lr_floor, 1 - decisions / lr_steps)`, and
@@ -188,8 +190,8 @@ environments, on the CPU) runs [checked] and is the quickest test that the train
 | T0.5 (115M) | 4 x RTX 4090 | asynchronous ranks | about 180,000 decisions/s compiled; about 65,000 without `--compile` and the rollout graph | |
 | T0.6-T1.0 (115M) | 4 x RTX 4090, then 8 x RTX 5080 (16 GB) | 4,096 per GPU, 192-frame rollouts | T1.0: about 6B decisions in about 6 hours on 8 GPUs | about 12 GB per rank (`KF_CUDA_MEM_GB=15` cap) |
 
-- **Disk.** A `policy-*.pt` or milestone is 0.92 GB for the 115M network. A run's `last.pt` is 3-6 GB.
-  `--keep-policies N` keeps the newest N policy files.
+- **Disk.** A `policy-*.pt` or milestone is 0.92 GB for the 115M network, and a run's `last.pt` 3-6 GB; prune old
+  policy files during a long run.
 - **Asynchronous ranks** (`KF_ASYNC_RANKS=1`). Each GPU runs its own PPO update and pushes `(local - base) / n` to a
   shared master. In this mode T0.9 continued from a three-rank save on eight GPUs ("resume: 3 ranks saved, 8 ranks
   now"), with the GPU order chosen so that the saved ranks found the devices their tensors were saved on, and the
